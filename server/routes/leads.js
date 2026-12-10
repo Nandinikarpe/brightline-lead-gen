@@ -7,6 +7,7 @@ const router = express.Router();
 
 const VALID_STATUSES = ["New", "Contacted", "Qualified", "Lost"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^[0-9+\-()\s]{7,20}$/;
 
 const submitLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -23,7 +24,7 @@ router.post("/", submitLimiter, (req, res) => {
   const errors = {};
   if (!fullName || String(fullName).trim().length < 2) errors.fullName = "Full name is required.";
   if (!email || !EMAIL_RE.test(String(email).trim())) errors.email = "A valid email is required.";
-  if (!phone || String(phone).trim().length < 7) errors.phone = "A valid phone number is required.";
+  if (!phone || !PHONE_RE.test(String(phone).trim())) errors.phone = "A valid phone number is required.";
   if (!company || String(company).trim().length < 2) errors.company = "Company name is required.";
   if (!service || String(service).trim().length < 1) errors.service = "Please select a service.";
   if (!message || String(message).trim().length < 10) errors.message = "Message must be at least 10 characters.";

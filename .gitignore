@@ -2,5 +2,7 @@ node_modules/
 .env
 *.sqlite
 *.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
 .DS_Store
 .DS_Store
