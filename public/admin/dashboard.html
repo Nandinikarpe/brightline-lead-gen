@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Dashboard — Brightline Consulting Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-mark">B</span>Brightline Admin</div>
+    <div class="nav-links">
+      <span class="nav-link" id="adminEmail"></span>
+    </div>
+    <button class="logout-btn" id="logoutBtn">Log Out</button>
+  </div>
+</nav>
+
+<section class="dash">
+  <div class="container" style="padding:0;">
+    <div class="dash-head">
+      <div>
+        <h2>Lead Management</h2>
+        <p>Track, search and update enquiries submitted through your website.</p>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi-card"><div class="lbl">Total Leads</div><div class="val" id="kpiTotal">0</div></div>
+      <div class="kpi-card teal"><div class="lbl">New</div><div class="val" id="kpiNew">0</div></div>
+      <div class="kpi-card"><div class="lbl">Contacted</div><div class="val" id="kpiContacted">0</div></div>
+      <div class="kpi-card"><div class="lbl">Qualified</div><div class="val" id="kpiQualified">0</div></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by name, email, phone or company…">
+      </div>
+      <select class="filter-select" id="statusFilter">
+        <option value="">All statuses</option>
+        <option value="New">New</option>
+        <option value="Contacted">Contacted</option>
+        <option value="Qualified">Qualified</option>
+        <option value="Lost">Lost</option>
+      </select>
+      <button class="clear-btn" id="clearBtn">Clear</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Service</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+      </div>
+      <div class="loading-state" id="loadingState">Loading leads…</div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="icon">📭</div>
+        <div>No leads found. Try adjusting your search or filters.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

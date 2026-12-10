@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Consultation — Brightline Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-mark">B</span>Brightline Consulting</div>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link active" href="enquiry.html">Get a Quote</a>
+      <a class="nav-link" href="admin/login.html">Admin</a>
+    </div>
+    <a class="nav-cta" href="enquiry.html">Enquire Now</a>
+  </div>
+</nav>
+
+<section class="form-page">
+  <div class="form-wrap">
+    <div class="form-card">
+      <div id="formScreen">
+        <h2>Request a Consultation</h2>
+        <p class="sub">Fill in your details below and our team will reach out shortly.</p>
+        <div class="form-alert" id="formAlert"></div>
+        <form id="enquiryForm" novalidate>
+          <div class="row-2">
+            <div class="field" data-field="fullName">
+              <label>Full Name <span class="req">*</span></label>
+              <input type="text" id="fullName" placeholder="Jane Doe">
+              <div class="err">Please enter your full name.</div>
+            </div>
+            <div class="field" data-field="phone">
+              <label>Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" placeholder="+1 555 123 4567">
+              <div class="err">Please enter a valid phone number.</div>
+            </div>
+          </div>
+          <div class="field" data-field="email">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="jane@company.com">
+            <div class="err">Please enter a valid email address.</div>
+          </div>
+          <div class="field" data-field="company">
+            <label>Company Name <span class="req">*</span></label>
+            <input type="text" id="company" placeholder="Acme Inc.">
+            <div class="err">Please enter your company name.</div>
+          </div>
+          <div class="field" data-field="service">
+            <label>Service Interested In <span class="req">*</span></label>
+            <select id="service">
+              <option value="">Select a service…</option>
+              <option>Marketing Strategy</option>
+              <option>Operations Support</option>
+              <option>Brand &amp; Growth Advisory</option>
+              <option>Financial Planning</option>
+              <option>Other</option>
+            </select>
+            <div class="err">Please select a service.</div>
+          </div>
+          <div class="field" data-field="message">
+            <label>Message <span class="req">*</span></label>
+            <textarea id="message" placeholder="Tell us a bit about what you need help with…"></textarea>
+            <div class="err">Please enter a short message (min. 10 characters).</div>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">Submit Enquiry</button>
+          <div class="form-foot">We'll never share your information with third parties.</div>
+        </form>
+      </div>
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">✓</div>
+        <h2>Thank you!</h2>
+        <p>Your enquiry has been received. One of our consultants will be in touch within 24 hours.</p>
+        <a class="btn btn-primary" href="index.html">Back to Homepage</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/enquiry.js"></script>
+</body>
+</html>
